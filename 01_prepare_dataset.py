@@ -228,8 +228,6 @@ if __name__ == "__main__":
     if all_patients_data:
         print("Łączenie danych w jeden Master Dataset...")
         master_df = pd.concat(all_patients_data, ignore_index=True)
-        
-        # Zapisujemy do Parquet (znacznie wydajniejszy dla ML niż CSV)
         master_df.to_parquet(OUTPUT_FILE, index=False)
         print(f"ZAKOŃCZONO! Zapisano plik: {OUTPUT_FILE} (Liczba wierszy: {len(master_df)})")
     else:
